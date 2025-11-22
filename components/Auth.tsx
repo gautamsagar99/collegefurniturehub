@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { University, User } from '../types';
-import { loginOrRegister } from '../services/db';
+import { AuthService } from '../services/authService';
 
 interface Props {
   university: University;
@@ -23,7 +23,7 @@ const Auth: React.FC<Props> = ({ university, onLogin, onBack }) => {
 
     // Basic validation
     if (!email.includes('@')) {
-      setError('Please enter a valid .edu email address');
+      setError('Please enter a valid email address');
       return;
     }
     
@@ -32,15 +32,25 @@ const Auth: React.FC<Props> = ({ university, onLogin, onBack }) => {
       return;
     }
 
+    if (!isLogin && name.length < 2) {
+      setError('Please enter your full name');
+      return;
+    }
+
     setIsLoading(true);
 
     try {
-      const user = await loginOrRegister(email, password, name, university.id, isLogin);
-      
-      if (user) {
-        onLogin(user);
+      let result;
+      if (isLogin) {
+        result = await AuthService.login(email, password);
       } else {
-        setError(isLogin ? 'Invalid email or password' : 'Registration failed. Email might be taken.');
+        result = await AuthService.register(email, password, name, university.id);
+      }
+
+      if (result.error) {
+        setError(result.error);
+      } else if (result.user) {
+        onLogin(result.user);
       }
     } catch (err) {
       setError('An unexpected error occurred. Please try again.');

@@ -1,7 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Credentials provided by user
-const supabaseUrl = 'https://gotgzxqreacfhfhrmclv.supabase.co';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvdGd6eHFyZWFjZmhmaHJtY2x2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM3NzI4OTgsImV4cCI6MjA3OTM0ODg5OH0.X4ycFEEM1DhuVqXvcbkNlGgcDRdu7yKS4gpfrVtsa-E';
+// Supabase credentials from environment variables
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+
+// Validate that credentials are configured
+if (!supabaseUrl || !supabaseKey) {
+  console.error('❌ Supabase credentials are not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local');
+}
 
 export const supabase = createClient(supabaseUrl, supabaseKey);
