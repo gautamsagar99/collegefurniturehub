@@ -1,0 +1,7 @@
+{
+  "name": "CollegeFurnitureHub",
+  "description": "The premier network for university furniture exchange. Connect, Share, Reuse.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
